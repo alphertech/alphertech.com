@@ -3308,6 +3308,181 @@ textarea.form-control {
     grid-row: span 2;
 }
 
+/* ---------- Period 2026 Gallery ---------- */
+.period-2026-heading {
+    margin-top: var(--space-2xl);
+    margin-bottom: var(--space-md);
+    color: var(--text-primary);
+}
+
+/* Grouped uniform tiles: every tile in a group has the same frame size so rows
+   align cleanly, and media uses contain so no part of any image/video is ever cropped. */
+.period-2026-group {
+    display: grid;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.period-2026-group-video {
+    grid-template-columns: 1.08fr 1fr;
+}
+
+.period-2026-item--portrait {
+    grid-row: span 3;
+}
+
+.period-2026-group-brand,
+.period-2026-group-work {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.period-2026-group-video video {
+    aspect-ratio: 16 / 9;
+}
+
+.period-2026-item--portrait video {
+    aspect-ratio: 9 / 16;
+}
+
+.period-2026-group-brand img {
+    aspect-ratio: 1 / 1;
+}
+
+.period-2026-group-work img {
+    aspect-ratio: 4 / 3;
+}
+
+.period-2026-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    /* Soft matte behind contained media so empty space looks like intentional framing */
+    background: var(--bg-alt);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.period-2026-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.period-2026-item img,
+.period-2026-item video {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Contain only: the whole image/video is always shown, nothing is cropped */
+    object-fit: contain;
+    background: transparent;
+}
+
+.period-2026-item img.contain {
+    object-fit: contain;
+    background: transparent;
+}
+
+.period-2026-group-video video {
+    background: #000;
+}
+
+.period-2026-item.wide {
+    grid-column: span 2;
+}
+
+.period-2026-item.tall {
+    grid-row: span 2;
+}
+
+.period-2026-item.big {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.period-2026-caption {
+    flex: 0 0 auto;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Same caption height on every tile so row endpoints stay aligned */
+    min-height: 3.25rem;
+    padding: var(--space-sm) var(--space-md);
+    color: var(--text-primary);
+    background: var(--card-bg);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+}
+
+@media (max-width: 1024px) {
+    .period-2026-group-video {
+        grid-template-columns: 1.08fr 1fr;
+    }
+
+    .period-2026-group-brand,
+    .period-2026-group-work {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .period-2026-group-video,
+    .period-2026-group-brand,
+    .period-2026-group-work {
+        grid-template-columns: 1fr;
+    }
+
+    .period-2026-item--portrait {
+        grid-row: auto;
+        width: min(100%, 22rem);
+        margin-inline: auto;
+    }
+}
+
+/* ---------- Blog Media ---------- */
+.blog-grid .blog-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0;
+    border-radius: var(--radius-xl);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.blog-grid .blog-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.blog-grid .blog-img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.blog-grid .blog-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.blog-grid .blog-meta {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.blog-grid .blog-content > a {
+    align-self: flex-start;
+    margin-top: auto !important;
+}
+
 /* ---------- Notification Styles ---------- */
 .notification {
     position: fixed;
